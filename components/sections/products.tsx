@@ -12,6 +12,7 @@ import {
 import { useState } from "react";
 import { useLanguage } from "@/contexts/language-context";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const products = {
   es: [
@@ -29,6 +30,7 @@ const products = {
       ],
       color: "from-blue-600/20 to-blue-400/20",
       borderColor: "border-blue-500/30",
+      image: "/artificial-intelligence-trends.jpg",
     },
     {
       id: 2,
@@ -44,6 +46,7 @@ const products = {
       ],
       color: "from-cyan-600/20 to-cyan-400/20",
       borderColor: "border-cyan-500/30",
+      image: "/cloud-computing-infrastructure.jpg",
     },
     {
       id: 3,
@@ -55,6 +58,7 @@ const products = {
       features: ["Military encryption", "24/7 monitoring", "Compliance ready"],
       color: "from-purple-600/20 to-purple-400/20",
       borderColor: "border-purple-500/30",
+      image: "/devops-security-pipeline.jpg",
     },
     {
       id: 4,
@@ -66,6 +70,7 @@ const products = {
       features: ["Natural language", "Custom training", "24/7 availability"],
       color: "from-amber-600/20 to-amber-400/20",
       borderColor: "border-amber-500/30",
+      image: "/machine-learning-production.jpg",
     },
     {
       id: 5,
@@ -77,6 +82,7 @@ const products = {
       features: ["Git integration", "Auto-deploy", "Performance monitoring"],
       color: "from-emerald-600/20 to-emerald-400/20",
       borderColor: "border-emerald-500/30",
+      image: "/rest-api-development.jpg",
     },
     {
       id: 6,
@@ -88,6 +94,7 @@ const products = {
       features: ["Sub-100ms latency", "Load balancing", "Auto-scaling"],
       color: "from-red-600/20 to-red-400/20",
       borderColor: "border-red-500/30",
+      image: "/digital-transformation-business.jpg",
     },
   ],
   en: [
@@ -105,6 +112,7 @@ const products = {
       ],
       color: "from-blue-600/20 to-blue-400/20",
       borderColor: "border-blue-500/30",
+      image: "/artificial-intelligence-trends.jpg",
     },
     {
       id: 2,
@@ -120,6 +128,7 @@ const products = {
       ],
       color: "from-cyan-600/20 to-cyan-400/20",
       borderColor: "border-cyan-500/30",
+      image: "/cloud-computing-infrastructure.jpg",
     },
     {
       id: 3,
@@ -131,6 +140,7 @@ const products = {
       features: ["Military encryption", "24/7 monitoring", "Compliance ready"],
       color: "from-purple-600/20 to-purple-400/20",
       borderColor: "border-purple-500/30",
+      image: "/devops-security-pipeline.jpg",
     },
     {
       id: 4,
@@ -142,6 +152,7 @@ const products = {
       features: ["Natural language", "Custom training", "24/7 availability"],
       color: "from-amber-600/20 to-amber-400/20",
       borderColor: "border-amber-500/30",
+      image: "/machine-learning-production.jpg",
     },
     {
       id: 5,
@@ -153,6 +164,7 @@ const products = {
       features: ["Git integration", "Auto-deploy", "Performance monitoring"],
       color: "from-emerald-600/20 to-emerald-400/20",
       borderColor: "border-emerald-500/30",
+      image: "/rest-api-development.jpg",
     },
     {
       id: 6,
@@ -164,6 +176,7 @@ const products = {
       features: ["Sub-100ms latency", "Load balancing", "Auto-scaling"],
       color: "from-red-600/20 to-red-400/20",
       borderColor: "border-red-500/30",
+      image: "/digital-transformation-business.jpg",
     },
   ],
 };
@@ -212,7 +225,7 @@ export function Products() {
                     selectedProduct === product.id ? null : product.id
                   )
                 }
-                className="group relative cursor-pointer"
+                className="group relative cursor-pointer overflow-hidden"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: idx * 0.1 }}
@@ -220,6 +233,16 @@ export function Products() {
                 <div
                   className={`absolute inset-0 bg-gradient-to-br ${product.color} rounded-xl blur opacity-0 group-hover:opacity-100 transition duration-300`}
                 />
+                {/* Background Image */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-300 rounded-xl overflow-hidden">
+                  <Image
+                    src={product.image}
+                    alt={product.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  />
+                </div>
                 <div
                   className={`relative bg-card/50 backdrop-blur-sm border ${product.borderColor} rounded-xl p-6 hover:border-primary/50 transition-all duration-300 h-full flex flex-col`}
                 >

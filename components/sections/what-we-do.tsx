@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/contexts/language-context";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -23,7 +24,7 @@ const projects: Project[] = [
     titleEn: "Banking Digital Transformation",
     descriptionEs: "Plataforma integral de servicios financieros",
     descriptionEn: "Comprehensive financial services platform",
-    image: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+    image: "/digital-transformation-business.jpg",
     category: "Fintech",
     link: "https://example.com/banking",
   },
@@ -33,7 +34,7 @@ const projects: Project[] = [
     titleEn: "Scalable E-commerce",
     descriptionEs: "Solución de tienda online con millones de usuarios",
     descriptionEn: "Online store solution with millions of users",
-    image: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+    image: "/cloud-computing-infrastructure.jpg",
     category: "E-commerce",
     link: "https://example.com/ecommerce",
   },
@@ -43,7 +44,7 @@ const projects: Project[] = [
     titleEn: "Enterprise Management System",
     descriptionEs: "ERP personalizado para optimizar operaciones",
     descriptionEn: "Custom ERP to optimize operations",
-    image: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+    image: "/rest-api-development.jpg",
     category: "Enterprise",
     link: "https://example.com/erp",
   },
@@ -119,40 +120,131 @@ export function WhatWeDo() {
           {projects.map((project, idx) => (
             <Link key={project.id} href={`/projects/${project.id}`}>
               <motion.div
-                className="group relative rounded-xl overflow-hidden bg-gradient-to-br from-primary/10 to-primary/5 hover:from-primary/20 hover:to-primary/10 transition-all duration-300 h-64 cursor-pointer"
+                className="group relative rounded-xl overflow-hidden h-64 cursor-pointer"
                 variants={itemVariants}
                 whileHover={{
-                  y: -10,
-                  boxShadow: "0 20px 40px rgba(0, 102, 255, 0.2)",
+                  y: -12,
+                  scale: 1.02,
+                  boxShadow: "0 20px 60px rgba(0, 102, 255, 0.3)",
+                  transition: {
+                    type: "spring",
+                    stiffness: 300,
+                    damping: 30,
+                  },
                 }}
               >
-                <div
-                  className="absolute inset-0"
-                  style={{ background: project.image }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                {/* Image Container */}
                 <motion.div
-                  className="absolute inset-0 flex flex-col items-end justify-between p-6"
-                  whileHover={{ padding: "1.5rem" }}
+                  className="absolute inset-0"
+                  animate={{
+                    scale: 1,
+                  }}
+                  whileHover={{
+                    scale: 1.1,
+                    transition: {
+                      type: "spring",
+                      stiffness: 300,
+                      damping: 30,
+                    },
+                  }}
                 >
+                  <Image
+                    src={project.image}
+                    alt={language === "es" ? project.titleEs : project.titleEn}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  />
+                </motion.div>
+
+                {/* Gradient Overlay */}
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30"
+                  animate={{ opacity: 1 }}
+                  whileHover={{
+                    opacity: 0.85,
+                    transition: {
+                      duration: 0.4,
+                      ease: [0.4, 0, 0.2, 1],
+                    },
+                  }}
+                />
+
+                {/* Content Container */}
+                <motion.div
+                  className="absolute inset-0 flex flex-col items-end justify-between p-6 z-10"
+                  animate={{ padding: "1.5rem" }}
+                  whileHover={{
+                    padding: "1.75rem",
+                    transition: {
+                      type: "spring",
+                      stiffness: 400,
+                      damping: 25,
+                    },
+                  }}
+                >
+                  {/* Category Badge */}
                   <motion.span
-                    className="text-xs font-semibold px-3 py-1 rounded-full bg-primary/80 text-primary-foreground"
-                    whileHover={{ scale: 1.1 }}
+                    className="text-xs font-semibold px-3 py-1 rounded-full bg-primary/80 text-primary-foreground backdrop-blur-sm"
+                    animate={{ scale: 1, y: 0 }}
+                    whileHover={{
+                      scale: 1.05,
+                      y: -2,
+                      transition: {
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 20,
+                      },
+                    }}
                   >
                     {project.category}
                   </motion.span>
+
+                  {/* Text Content */}
                   <div className="w-full">
-                    <motion.h3 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                    <motion.h3
+                      className="text-xl font-bold mb-2"
+                      animate={{ color: "#ffffff", y: 0 }}
+                      whileHover={{
+                        color: "rgb(0, 102, 255)",
+                        y: -2,
+                        transition: {
+                          duration: 0.3,
+                          ease: [0.4, 0, 0.2, 1],
+                        },
+                      }}
+                    >
                       {language === "es" ? project.titleEs : project.titleEn}
                     </motion.h3>
                     <motion.p
-                      className="text-sm text-gray-200 flex items-center gap-2"
-                      whileHover={{ gap: "0.75rem" }}
+                      className="text-sm text-gray-200 flex items-center"
+                      animate={{ gap: "0.5rem" }}
+                      whileHover={{
+                        gap: "0.75rem",
+                        transition: {
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 25,
+                        },
+                      }}
                     >
-                      {language === "es"
-                        ? project.descriptionEs
-                        : project.descriptionEn}
-                      <motion.div whileHover={{ x: 4 }}>
+                      <span>
+                        {language === "es"
+                          ? project.descriptionEs
+                          : project.descriptionEn}
+                      </span>
+                      <motion.div
+                        animate={{ x: 0, opacity: 0.8 }}
+                        whileHover={{
+                          x: 4,
+                          opacity: 1,
+                          transition: {
+                            type: "spring",
+                            stiffness: 500,
+                            damping: 20,
+                          },
+                        }}
+                      >
                         <ArrowRight size={14} />
                       </motion.div>
                     </motion.p>

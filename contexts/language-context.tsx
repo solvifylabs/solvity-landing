@@ -71,6 +71,7 @@ const translations = {
     "testimonials.title": "Testimonios",
     "testimonials.description":
       "Descubre qué piensan nuestros clientes sobre trabajar con nosotros.",
+    "common.learn_more": "Saber más",
   },
   en: {
     "nav.services": "Services",
@@ -126,6 +127,7 @@ const translations = {
     "testimonials.title": "Testimonials",
     "testimonials.description":
       "Discover what our clients think about working with us.",
+    "common.learn_more": "Learn more",
   },
 };
 

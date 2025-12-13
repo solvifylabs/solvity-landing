@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/language-context";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const testimonialsData = {
   es: [
@@ -110,55 +115,7 @@ const testimonialsData = {
 
 export function Partners() {
   const { language, t } = useLanguage();
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [itemsPerView, setItemsPerView] = useState(3);
-  const [isAutoPlay, setIsAutoPlay] = useState(true);
-
   const testimonials = testimonialsData[language];
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 640) {
-        setItemsPerView(1);
-      } else if (window.innerWidth < 1024) {
-        setItemsPerView(2);
-      } else {
-        setItemsPerView(3);
-      }
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  useEffect(() => {
-    if (!isAutoPlay) return;
-
-    const timer = setInterval(() => {
-      setCurrentIndex(
-        (prev) => (prev + 1) % (testimonials.length - itemsPerView + 1)
-      );
-    }, 5000);
-
-    return () => clearInterval(timer);
-  }, [isAutoPlay, itemsPerView, testimonials.length]);
-
-  const nextSlide = () => {
-    setCurrentIndex(
-      (prev) => (prev + 1) % (testimonials.length - itemsPerView + 1)
-    );
-    setIsAutoPlay(false);
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex(
-      (prev) =>
-        (prev - 1 + (testimonials.length - itemsPerView + 1)) %
-        (testimonials.length - itemsPerView + 1)
-    );
-    setIsAutoPlay(false);
-  };
 
   return (
     <motion.section
@@ -196,35 +153,30 @@ export function Partners() {
         </motion.div>
 
         <motion.div
-          className="relative carousel-drag-hint"
+          className="relative"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          <div className="overflow-hidden">
-            <motion.div
-              className="flex transition-transform duration-500 ease-out"
-              animate={{ x: `-${currentIndex * (100 / itemsPerView)}%` }}
-            >
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-2 md:-ml-4">
               {testimonials.map((testimonial, idx) => (
-                <motion.div
+                <CarouselItem
                   key={testimonial.id}
-                  className={`shrink-0 px-4 ${
-                    itemsPerView === 1
-                      ? "w-full"
-                      : itemsPerView === 2
-                      ? "w-1/2"
-                      : "w-1/3"
-                  }`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                  viewport={{ once: true }}
+                  className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3"
                 >
                   <motion.div
-                    className="bg-background border border-border rounded-xl p-8 hover:border-primary transition-colors duration-300 group flex flex-col h-full"
-                    onMouseEnter={() => setIsAutoPlay(false)}
-                    onMouseLeave={() => setIsAutoPlay(true)}
+                    className="bg-background border border-border rounded-xl p-8 hover:border-primary transition-all duration-300 group flex flex-col h-full"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.1 }}
+                    viewport={{ once: true }}
                     whileHover={{
                       y: -5,
                       boxShadow: "0 10px 30px rgba(0, 102, 255, 0.2)",
@@ -263,56 +215,12 @@ export function Partners() {
                       </div>
                     </div>
                   </motion.div>
-                </motion.div>
+                </CarouselItem>
               ))}
-            </motion.div>
-          </div>
-
-          <motion.button
-            onClick={prevSlide}
-            className="absolute -left-4 md:left-0 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-primary/90 text-primary-foreground p-2 rounded-full transition-all active:scale-95"
-            whileHover={{ scale: 1.15 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label="Previous testimonial"
-          >
-            <ChevronLeft size={20} />
-          </motion.button>
-
-          <motion.button
-            onClick={nextSlide}
-            className="absolute -right-4 md:right-0 top-1/2 -translate-y-1/2 z-10 bg-primary hover:bg-primary/90 text-primary-foreground p-2 rounded-full transition-all active:scale-95"
-            whileHover={{ scale: 1.15 }}
-            whileTap={{ scale: 0.9 }}
-            aria-label="Next testimonial"
-          >
-            <ChevronRight size={20} />
-          </motion.button>
-
-          <motion.div
-            className="flex justify-center gap-2 mt-8"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            {Array.from({ length: testimonials.length - itemsPerView + 1 }).map(
-              (_, index) => (
-                <motion.button
-                  key={index}
-                  onClick={() => {
-                    setCurrentIndex(index);
-                    setIsAutoPlay(false);
-                  }}
-                  className={`h-2 rounded-full transition-all ${
-                    index === currentIndex
-                      ? "bg-primary w-8"
-                      : "bg-muted-foreground/30 w-2 hover:bg-muted-foreground/50"
-                  }`}
-                  whileHover={{ scale: 1.2 }}
-                  aria-label={`Go to testimonial ${index + 1}`}
-                />
-              )
-            )}
-          </motion.div>
+            </CarouselContent>
+            <CarouselPrevious className="hidden md:flex -left-12" />
+            <CarouselNext className="hidden md:flex -right-12" />
+          </Carousel>
         </motion.div>
       </div>
     </motion.section>

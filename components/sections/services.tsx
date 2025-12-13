@@ -3,6 +3,7 @@
 import { useLanguage } from "@/contexts/language-context";
 import { Code, Cloud, Shield, Settings, Brain } from "lucide-react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const serviceIcons = {
   consulting: Code,
@@ -21,31 +22,37 @@ export function Services() {
       key: "consulting",
       icon: "consulting",
       gradient: "from-blue-500 to-cyan-500",
+      image: "/digital-transformation-business.jpg",
     },
     {
       key: "development",
       icon: "development",
       gradient: "from-purple-500 to-pink-500",
+      image: "/rest-api-development.jpg",
     },
     {
       key: "cloud",
       icon: "cloud",
       gradient: "from-green-500 to-emerald-500",
+      image: "/cloud-computing-infrastructure.jpg",
     },
     {
       key: "ai",
       icon: "ai",
       gradient: "from-orange-500 to-red-500",
+      image: "/artificial-intelligence-trends.jpg",
     },
     {
       key: "devops",
       icon: "devops",
       gradient: "from-indigo-500 to-blue-500",
+      image: "/devops-security-pipeline.jpg",
     },
     {
       key: "security",
       icon: "security",
       gradient: "from-red-500 to-rose-500",
+      image: "/devops-security-pipeline.jpg",
     },
   ];
 
@@ -144,31 +151,42 @@ export function Services() {
             return (
               <motion.div
                 key={service.key}
-                className="group p-6 rounded-xl bg-card border border-border hover:border-primary transition-all duration-300"
+                className="group relative p-6 rounded-xl bg-card border border-border hover:border-primary transition-all duration-300 overflow-hidden"
                 variants={itemVariants}
                 whileHover={{
                   y: -8,
                   boxShadow: "0 10px 30px rgba(0, 102, 255, 0.15)",
                 }}
               >
-                <motion.div
-                  className={`w-12 h-12 rounded-lg bg-gradient-to-br ${service.gradient} p-3 mb-4`}
-                  whileHover={{ scale: 1.15, rotate: 5 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <IconComponent className="w-full h-full text-white" />
-                </motion.div>
+                {/* Background Image */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300">
+                  <Image
+                    src={service.image}
+                    alt={t(`services.${service.key}`)}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  />
+                </div>
+                
+                <div className="relative z-10">
+                  <div
+                    className={`w-12 h-12 rounded-lg bg-gradient-to-br ${service.gradient} p-3 mb-4 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 ease-out`}
+                  >
+                    <IconComponent className="w-full h-full text-white" />
+                  </div>
 
-                <motion.h3 className="text-xl font-bold mb-2">
-                  {t(`services.${service.key}`)}
-                </motion.h3>
-                <motion.p className="text-muted-foreground text-sm leading-relaxed">
-                  {t(`services.${service.key}.desc`)}
-                </motion.p>
+                  <motion.h3 className="text-xl font-bold mb-2">
+                    {t(`services.${service.key}`)}
+                  </motion.h3>
+                  <motion.p className="text-muted-foreground text-sm leading-relaxed">
+                    {t(`services.${service.key}.desc`)}
+                  </motion.p>
 
-                <motion.div className="mt-4 flex items-center text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                  {t("common.learn_more")} →
-                </motion.div>
+                  <div className="mt-4 flex items-center text-primary text-sm font-medium opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300 ease-out">
+                    {t("common.learn_more")} →
+                  </div>
+                </div>
               </motion.div>
             );
           })}

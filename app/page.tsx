@@ -4,7 +4,6 @@ import { WhatWeDo } from "@/components/sections/what-we-do";
 import { Services } from "@/components/sections/services";
 import { Products } from "@/components/sections/products";
 import { Partners } from "@/components/sections/partners";
-import { Blog } from "@/components/sections/blog";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/footer";
 import { LanguageProvider } from "@/contexts/language-context";
@@ -14,14 +13,13 @@ export default function Home() {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-background text-foreground">
-        <Navbar />
+<Navbar />
         <main>
           <Hero />
-          <WhatWeDo />
           <Services />
-          <Products />
+          {/* <WhatWeDo /> */}
           <Partners />
-          <Blog />
+          <Products />
           <Contact />
         </main>
         <Footer />

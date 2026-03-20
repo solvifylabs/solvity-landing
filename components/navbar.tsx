@@ -13,17 +13,23 @@ export function Navbar() {
 
   return (
     <motion.nav
-      className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border"
+      className="sticky top-0 z-50 border-b"
+      style={{
+        background: "rgba(13,13,15,0.85)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        borderColor: "rgba(255,255,255,0.08)",
+      }}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="container mx-auto px-4 sm:px-0 ">
+      <div className="container mx-auto px-4 sm:px-0">
         <div className="flex justify-between items-center h-16">
-          <motion.div className="flex-shrink-0" whileHover={{ scale: 1.05 }}>
+          <div className="flex-shrink-0">
             <Link
               href="/"
-              className="flex items-center gap-2 hover:opacity-80 transition"
+              className="flex items-center gap-2 hover:opacity-75 transition-opacity duration-150"
             >
               <Image
                 src="/logo.png"
@@ -32,11 +38,11 @@ export function Navbar() {
                 height={32}
                 className="w-8 h-8"
               />
-              <span className="text-xl font-bold hidden sm:inline">
+              <span className="text-xl font-semibold hidden sm:inline">
                 Solvify
               </span>
             </Link>
-          </motion.div>
+          </div>
 
           <div className="hidden md:flex items-center gap-8">
             {[
@@ -45,44 +51,46 @@ export function Navbar() {
               { href: "#partners", label: "nav.partners" },
               { href: "#contact", label: "nav.contact" },
             ].map((item) => (
-              <motion.a
+              <a
                 key={item.href}
                 href={item.href}
-                className="text-sm hover:text-primary transition relative group"
-                whileHover={{ color: "#0066ff" }}
+                className="text-sm font-medium transition-colors duration-150 hover:text-white"
+                style={{ color: "var(--ios-label-secondary)" }}
               >
                 {t(item.label)}
-                <motion.div className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
-              </motion.a>
+              </a>
             ))}
           </div>
 
           <div className="flex items-center gap-4">
-            <motion.div
-              className="flex gap-2 bg-muted rounded-lg p-1"
-              whileHover={{ scale: 1.05 }}
+            {/* iOS segmented control */}
+            <div
+              className="flex gap-0.5 rounded-full p-0.5 border"
+              style={{
+                background: "rgba(255,255,255,0.08)",
+                borderColor: "rgba(255,255,255,0.08)",
+              }}
             >
-              {["es", "en"].map((lang) => (
+              {(["es", "en"] as const).map((lang) => (
                 <motion.button
                   key={lang}
-                  onClick={() => setLanguage(lang as "es" | "en")}
-                  className={`px-2 py-1 rounded text-xs font-medium transition ${
+                  onClick={() => setLanguage(lang)}
+                  className={`px-3 py-1 rounded-full text-xs font-medium transition-colors duration-150 ${
                     language === lang
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "bg-[#0a84ff] text-white"
+                      : "text-white/50 hover:text-white"
                   }`}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  whileTap={{ scale: 0.96 }}
                 >
                   {lang.toUpperCase()}
                 </motion.button>
               ))}
-            </motion.div>
+            </div>
+
             <motion.button
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-2 hover:bg-muted rounded-lg transition"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
+              className="md:hidden p-2 rounded-xl transition-colors hover:bg-white/8"
+              whileTap={{ scale: 0.96 }}
             >
               {isOpen ? <X size={20} /> : <Menu size={20} />}
             </motion.button>
@@ -92,11 +100,11 @@ export function Navbar() {
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              className="md:hidden pb-4 space-y-2"
+              className="md:hidden pb-4 space-y-1"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25 }}
             >
               {[
                 { href: "#services", label: "nav.services" },
@@ -107,10 +115,12 @@ export function Navbar() {
                 <motion.a
                   key={item.href}
                   href={item.href}
-                  className="block px-4 py-2 hover:bg-muted rounded-lg transition"
+                  className="block px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-white/5 transition-colors"
+                  style={{ color: "var(--ios-label-secondary)" }}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -10 }}
+                  onClick={() => setIsOpen(false)}
                 >
                   {t(item.label)}
                 </motion.a>

@@ -4,7 +4,7 @@ import { useLanguage } from "@/contexts/language-context";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
 interface Project {
   id: number;
@@ -24,7 +24,7 @@ const projects: Project[] = [
     titleEn: "Banking Digital Transformation",
     descriptionEs: "Plataforma integral de servicios financieros",
     descriptionEn: "Comprehensive financial services platform",
-    image: "/digital-transformation-business.jpg",
+    image: "/solvify.webp",
     category: "Fintech",
     link: "https://example.com/banking",
   },
@@ -34,7 +34,7 @@ const projects: Project[] = [
     titleEn: "Scalable E-commerce",
     descriptionEs: "Solución de tienda online con millones de usuarios",
     descriptionEn: "Online store solution with millions of users",
-    image: "/cloud-computing-infrastructure.jpg",
+    image: "/solvify.webp",
     category: "E-commerce",
     link: "https://example.com/ecommerce",
   },
@@ -44,7 +44,7 @@ const projects: Project[] = [
     titleEn: "Enterprise Management System",
     descriptionEs: "ERP personalizado para optimizar operaciones",
     descriptionEn: "Custom ERP to optimize operations",
-    image: "/rest-api-development.jpg",
+    image: "/solvify.webp",
     category: "Enterprise",
     link: "https://example.com/erp",
   },
@@ -53,42 +53,37 @@ const projects: Project[] = [
 export function WhatWeDo() {
   const { t, language } = useLanguage();
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
+      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: "easeOut" },
+      transition: { duration: 0.8, ease: "easeOut" as const },
     },
   };
 
   return (
     <motion.section
       id="about"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-card/50 relative overflow-hidden"
+      className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[#111113] overflow-hidden"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
     >
-      <motion.div
-        className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary/20 to-primary/5 rounded-full blur-3xl"
-        animate={{ scale: [1, 1.1, 1], x: [0, 20, 0] }}
-        transition={{ duration: 8, repeat: Number.POSITIVE_INFINITY }}
-      />
+      {/* Ambient blobs */}
+      <div className="absolute bottom-0 left-1/4 w-80 h-64 rounded-full bg-purple-700/6 blur-3xl pointer-events-none" />
+      <div className="absolute top-10 right-10 w-60 h-60 rounded-full bg-[#0a84ff]/5 blur-3xl pointer-events-none" />
 
-      <div className="container mx-auto relative z-10">
+      <div className="container mx-auto relative">
         <motion.div
           className="mb-16"
           variants={containerVariants}
@@ -97,13 +92,14 @@ export function WhatWeDo() {
           viewport={{ once: true }}
         >
           <motion.h2
-            className="text-3xl sm:text-4xl font-bold mb-6"
+            className="text-3xl sm:text-4xl font-semibold mb-4"
             variants={itemVariants}
           >
             {t("whatwedo.title")}
           </motion.h2>
           <motion.p
-            className="text-lg text-muted-foreground max-w-3xl leading-relaxed"
+            className="text-lg max-w-3xl leading-relaxed"
+            style={{ color: "var(--ios-label-secondary)" }}
             variants={itemVariants}
           >
             {t("whatwedo.description")}
@@ -111,145 +107,60 @@ export function WhatWeDo() {
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-3 gap-5"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
         >
-          {projects.map((project, idx) => (
+          {projects.map((project) => (
             <Link key={project.id} href={`/projects/${project.id}`}>
               <motion.div
-                className="group relative rounded-xl overflow-hidden h-64 cursor-pointer"
+                className="group relative rounded-2xl overflow-hidden h-64 cursor-pointer border border-white/8"
                 variants={itemVariants}
-                whileHover={{
-                  y: -12,
-                  scale: 1.02,
-                  boxShadow: "0 20px 60px rgba(0, 102, 255, 0.3)",
-                  transition: {
-                    type: "spring",
-                    stiffness: 300,
-                    damping: 30,
-                  },
-                }}
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
               >
-                {/* Image Container */}
-                <motion.div
-                  className="absolute inset-0"
-                  animate={{
-                    scale: 1,
-                  }}
-                  whileHover={{
-                    scale: 1.1,
-                    transition: {
-                      type: "spring",
-                      stiffness: 300,
-                      damping: 30,
-                    },
-                  }}
-                >
+                {/* Image */}
+                <div className="absolute inset-0 overflow-hidden">
                   <Image
                     src={project.image}
                     alt={language === "es" ? project.titleEs : project.titleEn}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
-                </motion.div>
+                </div>
 
                 {/* Gradient Overlay */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30"
-                  animate={{ opacity: 1 }}
-                  whileHover={{
-                    opacity: 0.85,
-                    transition: {
-                      duration: 0.4,
-                      ease: [0.4, 0, 0.2, 1],
-                    },
-                  }}
-                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/40 to-transparent transition-opacity duration-300 group-hover:opacity-80" />
 
-                {/* Content Container */}
-                <motion.div
-                  className="absolute inset-0 flex flex-col items-end justify-between p-6 z-10"
-                  animate={{ padding: "1.5rem" }}
-                  whileHover={{
-                    padding: "1.75rem",
-                    transition: {
-                      type: "spring",
-                      stiffness: 400,
-                      damping: 25,
-                    },
-                  }}
-                >
-                  {/* Category Badge */}
-                  <motion.span
-                    className="text-xs font-semibold px-3 py-1 rounded-full bg-primary/80 text-primary-foreground backdrop-blur-sm"
-                    animate={{ scale: 1, y: 0 }}
-                    whileHover={{
-                      scale: 1.05,
-                      y: -2,
-                      transition: {
-                        type: "spring",
-                        stiffness: 400,
-                        damping: 20,
-                      },
-                    }}
-                  >
+                {/* Content */}
+                <div className="absolute inset-0 flex flex-col items-end justify-between p-6 z-10">
+                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-white/15 text-white backdrop-blur-sm border border-white/10">
                     {project.category}
-                  </motion.span>
+                  </span>
 
-                  {/* Text Content */}
                   <div className="w-full">
-                    <motion.h3
-                      className="text-xl font-bold mb-2"
-                      animate={{ color: "#ffffff", y: 0 }}
-                      whileHover={{
-                        color: "rgb(0, 102, 255)",
-                        y: -2,
-                        transition: {
-                          duration: 0.3,
-                          ease: [0.4, 0, 0.2, 1],
-                        },
-                      }}
-                    >
+                    <h3 className="text-lg font-medium text-white mb-1">
                       {language === "es" ? project.titleEs : project.titleEn}
-                    </motion.h3>
-                    <motion.p
-                      className="text-sm text-gray-200 flex items-center"
-                      animate={{ gap: "0.5rem" }}
-                      whileHover={{
-                        gap: "0.75rem",
-                        transition: {
-                          type: "spring",
-                          stiffness: 400,
-                          damping: 25,
-                        },
-                      }}
+                    </h3>
+                    <p
+                      className="text-sm flex items-center gap-2"
+                      style={{ color: "rgba(255,255,255,0.7)" }}
                     >
                       <span>
                         {language === "es"
                           ? project.descriptionEs
                           : project.descriptionEn}
                       </span>
-                      <motion.div
-                        animate={{ x: 0, opacity: 0.8 }}
-                        whileHover={{
-                          x: 4,
-                          opacity: 1,
-                          transition: {
-                            type: "spring",
-                            stiffness: 500,
-                            damping: 20,
-                          },
-                        }}
-                      >
-                        <ArrowRight size={14} />
-                      </motion.div>
-                    </motion.p>
+                      <ArrowRight
+                        size={14}
+                        className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                      />
+                    </p>
                   </div>
-                </motion.div>
+                </div>
               </motion.div>
             </Link>
           ))}
